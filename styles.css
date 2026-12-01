@@ -214,6 +214,14 @@ img { display: block; max-width: 100%; }
 .t-what li { padding-left: 22px; position: relative; color: var(--muted); }
 .t-what li::before { content: ""; position: absolute; left: 0; top: .78em; width: 10px; height: 2px; background: var(--accent); }
 
+.building { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.building div { display: flex; flex-direction: column; gap: 4px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.building b { font-family: var(--display); font-size: 20px; }
+.building span { color: var(--muted); font-size: 15px; }
+.building small { color: var(--accent); font-size: 13px; }
+.routes.pipeline span { color: var(--ink); }
+@media (max-width: 720px) { .building { grid-template-columns: 1fr; } }
+
 /* ---------- skills ---------- */
 .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .skill-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 20px; padding: 28px; transition: border-color .3s, transform .3s; }
