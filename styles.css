@@ -155,11 +155,27 @@ img { display: block; max-width: 100%; }
 .device { position: relative; background: var(--bg); border: 1px solid #34343a; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
 .project-visual { transition: border-color .4s; }
 .project:hover .project-visual { border-color: #3d4a1a; }
-.device img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; z-index: 2; }
-.device.browser .browser-bar + img { top: 34px; height: calc(100% - 34px); }
+.device img { width: 100%; height: 100%; object-fit: cover; object-position: top center; position: absolute; inset: 0; z-index: 2; }
+.device:has(img) .device-fallback { display: none; }
+.browser:has(img) { aspect-ratio: auto; }
+.browser img { position: static; height: auto; }
 
-.phone { width: 44%; aspect-ratio: 9 / 19; border-radius: 30px; border-width: 6px; border-color: #26262b; }
-.browser { width: 86%; aspect-ratio: 16 / 10.5; border-radius: 14px; }
+.phone { width: 36%; aspect-ratio: 9 / 19; border-radius: 30px; border-width: 6px; border-color: #26262b; }
+.browser { width: 94%; aspect-ratio: 16 / 10.5; border-radius: 14px; }
+.device img { cursor: zoom-in; }
+
+/* ---------- lightbox ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 200;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, .88); padding: 24px; cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.lightbox button {
+  position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); font-size: 20px; cursor: pointer;
+}
 .browser-bar { height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: var(--bg-3); border-bottom: 1px solid var(--line); }
 .browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a3a40; }
 .browser-bar span { margin-left: 10px; font-size: 11px; color: var(--muted); background: var(--bg); padding: 2px 12px; border-radius: 6px; }
@@ -297,8 +313,7 @@ a.side-item:hover { padding-left: 16px; color: var(--accent); }
   .section-head { grid-template-columns: 1fr; margin-bottom: 40px; }
   .section-note { grid-column: 1; }
   .skills-grid { grid-template-columns: 1fr; }
-  .phone { width: 52%; }
-  .browser { width: 92%; }
+  .browser { width: 94%; }
   .hero-cta .btn { flex: 1; }
 }
 

@@ -22,6 +22,25 @@ const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 20);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
+// Screenshot lightbox
+const lightbox = document.createElement("div");
+lightbox.className = "lightbox";
+lightbox.setAttribute("role", "dialog");
+lightbox.setAttribute("aria-label", "Screenshot preview");
+lightbox.innerHTML = '<button aria-label="Close">✕</button><img alt="">';
+document.body.appendChild(lightbox);
+const lbImg = lightbox.querySelector("img");
+const closeLightbox = () => lightbox.classList.remove("open");
+document.querySelectorAll(".device img").forEach((img) =>
+  img.addEventListener("click", () => {
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt;
+    lightbox.classList.add("open");
+  })
+);
+lightbox.addEventListener("click", closeLightbox);
+document.addEventListener("keydown", (e) => e.key === "Escape" && closeLightbox());
+
 // Cursor (mouse only)
 const cursor = document.querySelector(".cursor");
 if (window.matchMedia("(pointer: fine)").matches && !reduceMotion) {
@@ -83,8 +102,8 @@ if (window.gsap && window.ScrollTrigger && !reduceMotion) {
   });
 
   gsap.utils.toArray(".project-visual .device").forEach((el) => {
-    gsap.fromTo(el, { yPercent: 8 }, {
-      yPercent: -8,
+    gsap.fromTo(el, { yPercent: 4 }, {
+      yPercent: -4,
       ease: "none",
       scrollTrigger: { trigger: el.closest(".project"), scrub: true },
     });
